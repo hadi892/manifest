@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <!--
+    Cellular SM-X216B / gta9p / P86801AA1 investigation manifest.
+
+    This file deliberately excludes the P86803AA1 (gta9pwifi / SM-X210)
+    build-config and device-tree projects from kernel.xml.
+
+    IMPORTANT:
+    - No publicly verified P86801AA1 build-config revision or matching
+      cellular Device Tree revision has been established yet.
+    - Do not substitute P86803AA1 files or assume that changing a board
+      identifier is sufficient.
+    - This is a source-sync separation step only, NOT a complete build
+      manifest and NOT a flashable-image configuration.
+  -->
+
+  <!-- Shared Blair 6.1 kernel source -->
+  <project remote="blair-kernel" name="kernel-common"
+           path="kernel_platform/common" revision="lineage-23.0">
+    <linkfile dest="kernel_platform/.source_date_epoch_dir" src="."/>
+  </project>
+
+  <project remote="blair-kernel" name="kernel-qcom"
+           path="kernel_platform/msm-kernel" revision="lineage-23.0">
+    <linkfile dest="kernel_platform/WORKSPACE" src="bazel.WORKSPACE"/>
+    <linkfile dest="kernel_platform/build_with_bazel.py" src="build_with_bazel.py"/>
+    <linkfile dest="kernel_platform/build/qcom_build_extensions" src="qcom_build_extensions"/>
+  </project>
+
+  <!-- Shared kernel build infrastructure; board-specific config is omitted. -->
+  <project name="android_kernel_build" path="kernel_platform/build/kernel"
+           revision="kernel.lnx.6.1.r46-rel" remote="blair">
+    <linkfile dest="kernel_platform/tools/bazel" src="kleaf/bazel.sh"/>
+    <linkfile dest="kernel_platform/build/build_test.sh" src="build_test.sh"/>
+    <linkfile dest="kernel_platform/build/build_utils.sh" src="build_utils.sh"/>
+    <linkfile dest="kernel_platform/build/all-variants.sh" src="all-variants.sh"/>
+    <linkfile dest="kernel_platform/build/brunch" src="brunch"/>
+    <linkfile dest="kernel_platform/build/build_abl.sh" src="build_abl.sh"/>
+    <linkfile dest="kernel_platform/build/build_module.sh" src="build_module.sh"/>
+    <linkfile dest="kernel_platform/build/android/export_headers.py" src="android/export_headers.py"/>
+    <linkfile dest="kernel_platform/build/android/merge_dtbs.py" src="android/merge_dtbs.py"/>
+    <linkfile dest="kernel_platform/build/android/merge_dtbs.sh" src="android/merge_dtbs.sh"/>
+    <linkfile dest="kernel_platform/build/android/prepare_vendor.sh" src="android/prepare_vendor.sh"/>
+    <linkfile dest="kernel_platform/build/BUILD.bazel" src="BUILD.bazel"/>
+    <linkfile dest="kernel_platform/build/build-tools/path" src="build-tools/path"/>
+    <linkfile dest="kernel_platform/build/config.sh" src="config.sh"/>
+    <linkfile dest="kernel_platform/build/envsetup.sh" src="envsetup.sh"/>
+    <linkfile dest="kernel_platform/build/_setup_env.sh" src="_setup_env.sh"/>
+    <linkfile dest="kernel_platform/build/multi-switcher.sh" src="multi-switcher.sh"/>
+    <linkfile dest="kernel_platform/build/kleaf" src="kleaf"/>
+    <linkfile dest="kernel_platform/build/abi" src="abi"/>
+    <linkfile dest="kernel_platform/build/static_analysis" src="static_analysis"/>
+    <linkfile dest="kernel_platform/build/_wrapper_common.sh" src="_wrapper_common.sh"/>
+  </project>
+
+  <project remote="blair-kernel" name="android_kernel_platform_external_dtc"
+           path="kernel_platform/external/dtc"
+           revision="kernel.build.lnx.2.0.r4-rel"/>
+</manifest>
